@@ -59,7 +59,7 @@ async function editTodo(id) {
           headers: {
               'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ task: updatedTask }),
+          body: JSON.stringify({ task: {title:updatedTask, completed:false} }), //TODO
       });
       fetchTodos();
   };
