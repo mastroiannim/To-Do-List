@@ -17,6 +17,7 @@ async function fetchTodos() {
       li.dataset.id = todo.id;
       li.innerHTML = `
             <input type="text" value="${todo.title}" disabled>
+            <input type="checkbox" ${todo.completed?'checked':''} disabled>
             <span>${todo.created_at}</span>
             <button onclick="editTodo(${todo.id})">Edit</button>
             <button onclick="deleteTodo(${todo.id})">Delete</button>
@@ -48,18 +49,25 @@ async function addTodo(task) {
 // Edit an todo
 async function editTodo(id) {
   const li = document.querySelector(`[data-id='${id}']`);
-  const input = li.querySelector('input');
+  const input = li.querySelector('input[type="text"]');
+  const checkbox = li.querySelector('input[type="checkbox"]');
+
   input.disabled = false;
+  checkbox.disabled = false;
+  
   input.focus();
   li.querySelector('button').textContent = 'Save';
   li.querySelector('button').onclick = async function() {
       const updatedTask = input.value;
+      const done = checkbox.checked;
+  
+      console.log(done);
       await fetch(`/api/todos/${id}`, {
           method: 'PUT',
           headers: {
               'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ task: {title:updatedTask, completed:false} }), //TODO
+          body: JSON.stringify({ task: {title:updatedTask, completed:done} }),
       });
       fetchTodos();
   };
