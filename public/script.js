@@ -4,18 +4,19 @@ const todoList = document.getElementById("todoList");
 
 async function fetchTodos() {
   try {
-    const response = await fetch("/todos");
+    const response = await fetch("/api/todos");
     if (!response.ok) {
       console.error("failed to fetch todos");
     }
     const todos = await response.json();
     todoList.innerHTML = "";
     todos.forEach((todo) => {
+      console.log(todo);
       const li = document.createElement("li");
       li.className = "todo-item";
       li.dataset.id = todo.id;
       li.innerHTML = `
-            <input type="text" value="${todo.task}" disabled>
+            <input type="text" value="${todo.title}" disabled>
             <span>${todo.created_at}</span>
             <button onclick="editTodo(${todo.id})">Edit</button>
             <button onclick="deleteTodo(${todo.id})">Delete</button>
@@ -31,7 +32,7 @@ async function fetchTodos() {
 // Add new todo
 async function addTodo(task) {
   try {
-    await fetch("/todos", {
+    await fetch("/api/todos", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -53,7 +54,7 @@ async function editTodo(id) {
   li.querySelector('button').textContent = 'Save';
   li.querySelector('button').onclick = async function() {
       const updatedTask = input.value;
-      await fetch(`/todos/${id}`, {
+      await fetch(`/api/todos/${id}`, {
           method: 'PUT',
           headers: {
               'Content-Type': 'application/json',
@@ -66,7 +67,7 @@ async function editTodo(id) {
 
 // Delete a todo
 async function deleteTodo(id) {
-  await fetch(`/todos/${id}`, {
+  await fetch(`/api/todos/${id}`, {
     method: "DELETE",
   });
   fetchTodos();
@@ -75,7 +76,8 @@ async function deleteTodo(id) {
 // Handle form submission
 todoForm.addEventListener("submit", function (event) {
   event.preventDefault();
-  const task = todoInput.value;
+  const task = {};
+  task.title = todoInput.value;
   addTodo(task);
   todoInput.value = "";
 });
