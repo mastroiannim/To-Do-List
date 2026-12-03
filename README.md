@@ -1,6 +1,6 @@
 # To-Do List Application
 
-This is a simple to-do list web application built using **Express.js** and **SQLite**. It allows users to add, view, update, and delete tasks.
+This is a simple to-do list web application built using **hono** and **wrangler**. It allows users to add, view, update, and delete tasks.
 
 ## Features
 - Add new tasks
@@ -9,6 +9,6 @@ This is a simple to-do list web application built using **Express.js** and **SQL
 - Delete tasks
 
 ## Prerequisites
-- Node.js installed
-- SQLite installed
+- Hono 
+- Wrangler (Wrangler emulate Cloudflare Workers and D1 database)
 
